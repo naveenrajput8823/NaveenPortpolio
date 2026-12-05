@@ -1,3 +1,4 @@
+import Link from "next/link";
 const currentYear = new Date().getFullYear();
 
 const CONTACT_EMAIL = "tanwarnaveen522@gmail.com";
@@ -20,9 +21,9 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 border-b border-white/10 pb-12 md:grid-cols-3">
           <div>
-            <a href="/#home" className="text-2xl font-bold tracking-tight">
+            <Link href="/#home" className="text-2xl font-bold tracking-tight">
               Naveen<span className="text-sky-300">.</span>
-            </a>
+            </Link>
             <p className="mt-5 max-w-sm text-sm leading-7 text-gray-400">
               Java Full Stack Developer passionate about building modern,
               scalable and user-friendly web applications. Let&apos;s turn
@@ -109,13 +110,13 @@ export default function Footer() {
           <p className="text-sm text-gray-500">
             © {currentYear} Naveen Rajput. All rights reserved.
           </p>
-          <a
+          <Link
             href="/#home"
             className="group inline-flex items-center gap-2 text-sm text-gray-400 transition hover:text-sky-300"
           >
             Back to Top
             <span className="transition-transform group-hover:-translate-y-1">↑</span>
-          </a>
+          </Link>
           <p className="text-xs text-gray-600">Designed & Built with Next.js</p>
         </div>
       </div>

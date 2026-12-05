@@ -1,4 +1,4 @@
-
+import Image from "next/image";
 const certificates = [
   {
     title: "45 Days Summer Internship - Full Stack Web Development",
@@ -138,11 +138,14 @@ export default function Certifications() {
               {/* Certificate Preview */}
               <div className="relative flex h-52 shrink-0 items-center justify-center overflow-hidden bg-[#171e30] p-4">
                 {certificate.image ? (
-                  <img
+                  <Image
                     src={certificate.image}
                     alt={`${certificate.title} certificate`}
+                    width={800}
+                    height={520}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="h-full w-full object-contain"
                     loading="lazy"
-                    className="h-full w-full rounded-lg object-contain transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center rounded-lg border border-dashed border-sky-300/30 bg-sky-500/5">

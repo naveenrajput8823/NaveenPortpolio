@@ -50,7 +50,7 @@ const featuredProjects: Project[] = [
     name: "Portfolio Backend API",
     category: "Backend · REST API",
     description:
-      "A dedicated backend system for handling portfolio inquiries using structured Spring Boot architecture. Includes request validation, PostgreSQL persistence, spam protection and API rate limiting.",
+      "A dedicated backend system for handling portfolio inquiries using structured Spring Boot architecture. Includes request validation, PostgreSQL persistence, honeypot spam protection, IP-based rate limiting and controlled CORS configuration.",
     tags: [
       "Java 25",
       "Spring Boot",
@@ -71,7 +71,7 @@ const featuredProjects: Project[] = [
     name: "Product Management REST API",
     category: "Backend · Enterprise Development",
     description:
-      "A Spring Boot-based product management API demonstrating layered backend architecture, CRUD operations, database integration, DTO mapping and structured request validation.",
+      "A Spring Boot-based product management API demonstrating layered backend architecture, product endpoints, database integration, DTO mapping, structured API responses and request validation.",
     tags: [
       "Java 25",
       "Spring Boot",
@@ -92,16 +92,38 @@ const featuredProjects: Project[] = [
 
 const moreProjects: Project[] = [
   {
+    name: "LearnHub - Learning Management Platform",
+    category: "Frontend · LMS",
+    description:
+      "A modern Learning Management System interface featuring a course library, course details, personalized learning dashboard, community discussions, authentication pages, user profiles and interactive learning experiences. Backend integration is planned.",
+    tags: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Recharts",
+      "React Hook Form",
+      "Zod",
+    ],
+    links: [
+      {
+        label: "Source Code",
+        url: "https://github.com/naveenrajput8823/learnhub-platform",
+      },
+    ],
+  },
+  {
     name: "Spring Security RBAC System",
     category: "Backend · Security",
     description:
-      "A role-based access control project exploring authentication, authorization and protected application resources using Spring Security.",
+      "A role-based access control project exploring database-backed authentication, password encryption, role-based authorization and protected application resources using Spring Security.",
     tags: [
       "Java",
       "Spring Boot",
       "Spring Security",
+      "MySQL",
+      "Hibernate",
       "RBAC",
-      "Authentication",
     ],
     links: [
       {
@@ -111,113 +133,61 @@ const moreProjects: Project[] = [
     ],
   },
   {
-    name: "Car Rental Management System",
-    category: "Java · Application Development",
+    name: "GoTravel Booking Platform",
+    category: "Web Development · Travel",
     description:
-      "A Java application for managing vehicle availability, customers, rental records and payment simulation using object-oriented programming.",
-    tags: ["Java", "OOP", "Collections", "Management System"],
-    links: [
-      {
-        label: "Source Code",
-        url: "https://github.com/naveenrajput8823/CarRentelSystem",
-      },
+      "A responsive travel booking frontend with flight, hotel, bus and holiday package search. Includes filtering, sorting, demo booking flows, booking management and a simulated wallet experience.",
+    tags: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Local Storage",
+      "JSON",
+      "Responsive Design",
     ],
-  },
-  {
-    name: "Next.js E-Commerce Frontend",
-    category: "Frontend · E-Commerce",
-    description:
-      "A modern shopping frontend built with Next.js and TypeScript, focusing on responsive layouts, reusable components and product browsing experiences.",
-    tags: ["Next.js", "TypeScript", "React", "Tailwind CSS"],
     links: [
       {
         label: "Source Code",
-        url: "https://github.com/naveenrajput8823/nextjs-ecommerce-frontend",
+        url: "https://github.com/naveenrajput8823/gotravel-booking-platform",
       },
     ],
   },
 ];
 
-const additionalProjects: Project[] = [
+const upcomingProjects: Project[] = [
   {
-    name: "E-Learning Platform",
-    category: "Web Development",
+    name: "Enterprise E-Learning Microservices Platform",
+    category: "Advanced Backend · Microservices",
+    status: "Coming Soon",
     description:
-      "A responsive web interface for an online learning platform, built with structured layouts and modern styling.",
-    tags: ["HTML5", "SCSS", "JavaScript"],
-    links: [
-      {
-        label: "Source Code",
-        url: "https://github.com/naveenrajput8823/E-learning_platform",
-      },
+      "An independently planned enterprise-level e-learning backend designed around seven applications: API Gateway, Eureka Service Discovery, Authentication, Course Management, Order Management, AI and Notification services. The architecture is planned to explore distributed systems, event-driven communication and scalable backend engineering using Apache Kafka.",
+    tags: [
+      "Java",
+      "Spring Boot",
+      "Spring Cloud",
+      "Microservices",
+      "Apache Kafka",
+      "API Gateway",
+      "Eureka",
+      "PostgreSQL",
+      "MongoDB",
+      "Docker",
+      "Prometheus",
+      "Grafana",
     ],
-  },
-  {
-    name: "E-Commerce Website",
-    category: "Web Development",
-    description:
-      "A shopping website project focused on product presentation, responsive design and frontend development fundamentals.",
-    tags: ["CSS", "HTML", "JavaScript"],
-    links: [
-      {
-        label: "Source Code",
-        url: "https://github.com/naveenrajput8823/E-Commerce",
-      },
-    ],
-  },
-  {
-    name: "Student Management System",
-    category: "Java Application",
-    description:
-      "A Java application demonstrating student record organization, object-oriented programming and exception handling.",
-    tags: ["Java", "OOP", "Exception Handling"],
-    links: [
-      {
-        label: "Source Code",
-        url: "https://github.com/naveenrajput8823/StudentManagementSystem",
-      },
-    ],
-  },
-  {
-    name: "Calculator",
-    category: "Mini Project",
-    description:
-      "A lightweight calculator project demonstrating interactive interface development and JavaScript fundamentals.",
-    tags: ["JavaScript", "HTML", "CSS"],
-    links: [
-      {
-        label: "Source Code",
-        url: "https://github.com/naveenrajput8823/Calculator",
-      },
-    ],
-  },
-  {
-    name: "Digital Clock & Stopwatch",
-    category: "Mini Project",
-    description:
-      "A browser-based clock and stopwatch project demonstrating time-based JavaScript functionality.",
-    tags: ["JavaScript", "HTML", "CSS"],
-    links: [
-      {
-        label: "Source Code",
-        url: "https://github.com/naveenrajput8823/DigitalClock-StopWatch",
-      },
-    ],
+    links: [],
   },
 ];
 
 function ProjectCard({
   project,
   index,
-}:
-
- {
+}: {
   project: Project;
   index: number;
 }) {
   return (
     <TiltCard
-      key={project.name}
       max={5}
       className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-background transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-xl hover:shadow-black/10 ${
         project.featured ? "min-h-[410px]" : "min-h-[340px]"
@@ -256,6 +226,12 @@ function ProjectCard({
             Featured Work
           </span>
         )}
+
+        {project.status && (
+          <span className="absolute left-6 top-5 rounded-full border border-accent/30 bg-background/85 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-accent backdrop-blur-md">
+            {project.status}
+          </span>
+        )}
       </div>
 
       {/* Project Details */}
@@ -283,26 +259,31 @@ function ProjectCard({
         </div>
 
         {/* Repository Links */}
-        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-5">
-          {project.links.map((link) => (
-            <a
-              key={link.label}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent transition-all hover:gap-2.5 hover:underline"
-            >
-              {link.label}
-              <span aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </div>
+        {project.links.length > 0 ? (
+          <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-5">
+            {project.links.map((link) => (
+              <a
+                key={link.label}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent transition-all hover:gap-2.5 hover:underline"
+              >
+                {link.label}
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-auto flex items-center gap-2 border-t border-border pt-5 text-xs font-semibold text-accent">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
+            Architecture & Development Planned
+          </div>
+        )}
       </div>
     </TiltCard>
   );
 }
-
-
 
 function ProjectSection({
   eyebrow,
@@ -324,6 +305,7 @@ function ProjectSection({
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
             {eyebrow}
           </p>
+
           <h3 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
             {title}
           </h3>
@@ -397,7 +379,7 @@ export default function Projects() {
           />
         </div>
 
-        {/* Advanced Projects */}
+        {/* More Projects */}
         <ProjectSection
           eyebrow="02 / Engineering & Development"
           title="More Projects"
@@ -405,12 +387,13 @@ export default function Projects() {
           startIndex={4}
         />
 
-        {/* Additional Projects */}
+        {/* Upcoming Projects */}
         <ProjectSection
-          eyebrow="03 / Additional Work"
-          title="Other Projects"
-          projects={additionalProjects}
+          eyebrow="03 / Future Engineering"
+          title="Upcoming Projects"
+          projects={upcomingProjects}
           startIndex={7}
+          featured
         />
 
         {/* GitHub CTA */}

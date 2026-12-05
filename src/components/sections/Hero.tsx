@@ -5,7 +5,7 @@ import CountUp from "@/components/ui/CountUp";
 
 const stats = [
   { value: 3, suffix: "", label: "Internships" },
-  { value: 15, suffix: "+", label: "Projects Built" },
+  { value: 25, suffix: "+", label: "Projects Built" },
   { value: 10, suffix: "", label: "Certifications" },
 ];
 
