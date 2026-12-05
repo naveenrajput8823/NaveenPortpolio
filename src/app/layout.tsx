@@ -11,6 +11,9 @@ import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+const SITE_URL = "https://naveen34.vercel.app";
+const SITE_NAME = "Naveen Tanwar";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -24,47 +27,58 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://naveentanwar.vercel.app"),
+  metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "Naveen Rajput | Java Full Stack Developer",
-    template: "%s | Naveen Rajput",
+    default:
+      "Naveen Tanwar | Website Developer & Java Full Stack Developer",
+    template: "%s | Naveen Tanwar",
   },
 
   description:
-    "Naveen Rajput is a Java Full Stack Developer specializing in Java, Spring Boot, Next.js, React and PostgreSQL. Explore projects, development services and get in touch.",
+    "Hire Naveen Tanwar for professional website development, business websites, e-commerce solutions and full-stack web applications. Java, Spring Boot, React and Next.js developer serving clients in India and worldwide.",
 
-  applicationName: "Naveen Rajput Portfolio",
+  applicationName: "Naveen Tanwar Portfolio",
 
   keywords: [
-    "Naveen Rajput",
+    "Naveen Tanwar",
+    "Naveen Tanwar Developer",
+    "Naveen Tanwar Portfolio",
+    "Website Developer India",
+    "Website Development Services",
+    "Hire Web Developer",
+    "Freelance Web Developer",
+    "Business Website Developer",
+    "E-commerce Website Developer",
     "Java Full Stack Developer",
     "Java Developer",
     "Spring Boot Developer",
-    "Next.js Developer",
     "React Developer",
-    "Freelance Web Developer",
-    "PostgreSQL",
+    "Next.js Developer",
+    "Full Stack Web Developer",
   ],
 
-  authors: [{ name: "Naveen Rajput" }],
-  creator: "Naveen Rajput",
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
 
   openGraph: {
-    title: "Naveen Rajput | Java Full Stack Developer",
+    title:
+      "Naveen Tanwar | Website Developer & Java Full Stack Developer",
     description:
-      "Building modern web applications and scalable backend solutions.",
-    url: "https://naveentanwar.vercel.app",
-    siteName: "Naveen Rajput Portfolio",
+      "Professional website development, business websites, e-commerce solutions and full-stack applications. Available for clients in India and worldwide.",
+    url: SITE_URL,
+    siteName: "Naveen Tanwar Portfolio",
     locale: "en_IN",
     type: "website",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Naveen Rajput | Java Full Stack Developer",
+    title:
+      "Naveen Tanwar | Website Developer & Java Full Stack Developer",
     description:
-      "Explore my development projects, skills and freelance services.",
+      "Explore my web development projects, skills and professional services. Available for clients in India and worldwide.",
   },
 
   alternates: {
@@ -74,6 +88,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -90,24 +111,55 @@ const THEME_SCRIPT = `
   } catch (error) {}
 `;
 
-const PERSON = {
+const STRUCTURED_DATA = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Naveen Rajput",
-  jobTitle: "Java Full Stack Developer",
-  url: "https://naveentanwar.vercel.app",
-  sameAs: [
-    "https://www.linkedin.com/in/naveen-tanwar-422325251/",
-    "https://www.instagram.com/_naveen_tanwar__/",
-    "https://stackoverflow.com/users/33113943/naveen",
-  ],
-  knowsAbout: [
-    "Java",
-    "Spring Boot",
-    "React",
-    "Next.js",
-    "PostgreSQL",
-    "Hibernate",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Naveen Tanwar",
+      url: SITE_URL,
+      jobTitle: "Java Full Stack Developer and Web Developer",
+      description:
+        "Web Developer and Java Full Stack Developer providing website development and full-stack application services to clients in India and worldwide.",
+      knowsAbout: [
+        "Website Development",
+        "Java",
+        "Spring Boot",
+        "React.js",
+        "Next.js",
+        "JavaScript",
+        "TypeScript",
+        "REST API Development",
+        "Microservices",
+        "PostgreSQL",
+        "MySQL",
+        "Full Stack Development",
+        "E-commerce Development",
+      ],
+      sameAs: [
+        "https://www.linkedin.com/in/naveen-tanwar-422325251/",
+        "https://github.com/naveenrajput8823",
+        "https://www.instagram.com/_naveen_tanwar__/",
+      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+919518657342",
+        contactType: "business inquiries",
+        availableLanguage: ["English", "Hindi"],
+        areaServed: ["IN", "Worldwide"],
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "Naveen Tanwar Portfolio",
+      url: SITE_URL,
+      inLanguage: "en-IN",
+      publisher: {
+        "@id": `${SITE_URL}/#person`,
+      },
+    },
   ],
 };
 
@@ -130,7 +182,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(PERSON).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c"),
           }}
         />
       </head>
