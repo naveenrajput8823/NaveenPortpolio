@@ -17,6 +17,17 @@ const quickLinks = [
   { name: "Contact", href: "/#contact" },
 ];
 
+const developmentLinks = [
+  {
+    name: "Website Development",
+    href: "/website-development",
+  },
+  {
+    name: "Java Spring Boot Developer",
+    href: "/java-spring-boot-developer",
+  },
+];
+
 const socialLinks = [
   {
     name: "LinkedIn",
@@ -34,55 +45,81 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#080b14] px-6 pb-8 pt-16 text-white sm:px-10 lg:px-16">
+    <footer className="border-t border-border bg-surface px-6 pb-8 pt-16 text-foreground sm:px-10 lg:px-16">
       <div className="mx-auto max-w-7xl">
-        <div className="grid gap-12 border-b border-white/10 pb-12 md:grid-cols-3">
+        <div className="grid gap-12 border-b border-border pb-12 md:grid-cols-4">
+          {/* Brand */}
           <div>
             <Link
               href="/#home"
-              className="text-2xl font-bold tracking-tight"
+              className="text-2xl font-bold tracking-tight text-foreground transition hover:text-accent"
             >
-              Naveen<span className="text-sky-300">.</span>
+              Naveen<span className="text-accent">.</span>
             </Link>
 
-            <p className="mt-5 max-w-sm text-sm leading-7 text-gray-400">
-              Java Full Stack Developer and Web Developer passionate about
-              building professional websites, modern web applications and
-              scalable backend solutions for clients in India and worldwide.
+            <p className="mt-5 max-w-sm text-sm leading-7 text-muted">
+              I&apos;m an independent Java Full Stack Developer specializing
+              in modern websites, web applications and scalable backend
+              solutions for clients in India and worldwide.
             </p>
 
-            <p className="mt-6 text-sm text-sky-300">
+            <p className="mt-6 text-sm font-medium text-accent">
               Open to Opportunities
             </p>
           </div>
 
+          {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
               Quick Links
             </h3>
 
             <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4">
               {quickLinks.map((link) => (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
-                  className="text-sm text-gray-400 transition hover:translate-x-1 hover:text-sky-300"
+                  className="text-sm text-muted transition hover:translate-x-1 hover:text-accent"
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
 
+          {/* Development Services */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
+              Development
+            </h3>
+
+            <div className="mt-6 space-y-4">
+              {developmentLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="block text-sm text-muted transition hover:translate-x-1 hover:text-accent"
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
+
+            <p className="mt-6 text-sm leading-7 text-muted">
+              Professional web solutions and Java backend development.
+            </p>
+          </div>
+
+          {/* Contact & Social */}
+          <div>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
               Contact & Social
             </h3>
 
             <div className="mt-6 space-y-4 text-sm">
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="block break-all text-gray-300 transition hover:text-sky-300"
+                className="block break-all text-muted transition hover:text-accent"
               >
                 {CONTACT_EMAIL}
               </a>
@@ -92,13 +129,13 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contact Naveen Tanwar on WhatsApp"
-                className="block text-gray-300 transition hover:text-emerald-400"
+                className="block text-muted transition hover:text-accent"
               >
                 WhatsApp: +91 9518657342 ↗
               </a>
             </div>
 
-            <p className="mt-6 text-sm leading-7 text-gray-400">
+            <p className="mt-6 text-sm leading-7 text-muted">
               Need a professional website or custom web application?
               Let&apos;s connect and discuss your next project.
             </p>
@@ -111,7 +148,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Visit Naveen Tanwar on ${social.name}`}
-                  className="rounded-lg border border-white/10 px-4 py-3 text-sm text-gray-300 transition hover:border-sky-300 hover:text-sky-300"
+                  className="rounded-lg border border-border bg-background px-4 py-3 text-sm text-muted transition hover:border-accent hover:text-accent"
                 >
                   {social.name} ↗
                 </a>
@@ -120,14 +157,15 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Bottom Bar */}
         <div className="flex flex-col items-center justify-between gap-5 pt-8 text-center sm:flex-row sm:text-left">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted">
             © {currentYear} Naveen Tanwar. All rights reserved.
           </p>
 
           <Link
             href="/#home"
-            className="group inline-flex items-center gap-2 text-sm text-gray-400 transition hover:text-sky-300"
+            className="group inline-flex items-center gap-2 text-sm text-muted transition hover:text-accent"
           >
             Back to Top
             <span className="transition-transform group-hover:-translate-y-1">
@@ -135,7 +173,7 @@ export default function Footer() {
             </span>
           </Link>
 
-          <p className="text-xs text-gray-600">
+          <p className="text-xs text-muted">
             Designed & Built with Next.js
           </p>
         </div>

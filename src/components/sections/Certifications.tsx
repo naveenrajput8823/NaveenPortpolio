@@ -1,4 +1,6 @@
+
 import Image from "next/image";
+
 const certificates = [
   {
     title: "45 Days Summer Internship - Full Stack Web Development",
@@ -82,33 +84,33 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="relative overflow-hidden bg-[#080b14] px-6 py-24 text-white sm:px-10 lg:px-16"
+      className="relative overflow-hidden border-t border-border bg-surface px-6 py-24 text-foreground sm:px-10 lg:px-16"
     >
       {/* Background effects */}
-      <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-sky-700/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-32 bottom-20 h-80 w-80 rounded-full bg-blue-700/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-accent/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-32 bottom-20 h-80 w-80 rounded-full bg-accent/10 blur-[120px]" />
 
       <div className="relative mx-auto max-w-7xl">
         {/* Section Heading */}
         <div className="mb-16 text-center">
-          <span className="text-sm font-semibold uppercase tracking-[0.3em] text-sky-300">
+          <span className="text-sm font-semibold uppercase tracking-[0.3em] text-accent">
             My Achievements
           </span>
 
           <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
             Certifications &{" "}
-            <span className="text-sky-300">Achievements</span>
+            <span className="text-accent">Achievements</span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-400 sm:text-base">
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-muted sm:text-base">
             A collection of professional certifications, technical training,
             and learning achievements reflecting my commitment to continuous
             growth in software development and emerging technologies.
           </p>
 
           {/* Certification Stats */}
-          <div className="mt-9 inline-flex items-center gap-3 rounded-full border border-sky-300/20 bg-sky-500/10 px-5 py-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sky-400/15 text-sky-300">
+          <div className="mt-9 inline-flex items-center gap-3 rounded-full border border-accent/20 bg-accent/10 px-5 py-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/15 text-accent">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -122,7 +124,7 @@ export default function Certifications() {
               </svg>
             </span>
 
-            <span className="text-sm font-semibold text-sky-200">
+            <span className="text-sm font-semibold text-accent">
               {certificates.length} Certifications Completed
             </span>
           </div>
@@ -133,10 +135,10 @@ export default function Certifications() {
           {certificates.map((certificate, index) => (
             <article
               key={certificate.title}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#101522] transition-all duration-300 hover:-translate-y-2 hover:border-sky-400/40 hover:shadow-xl hover:shadow-sky-950/30"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-background transition-all duration-300 hover:-translate-y-2 hover:border-accent hover:shadow-xl hover:shadow-black/5"
             >
               {/* Certificate Preview */}
-              <div className="relative flex h-52 shrink-0 items-center justify-center overflow-hidden bg-[#171e30] p-4">
+              <div className="relative flex h-52 shrink-0 items-center justify-center overflow-hidden bg-surface p-4">
                 {certificate.image ? (
                   <Image
                     src={certificate.image}
@@ -148,42 +150,42 @@ export default function Certifications() {
                     loading="lazy"
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center rounded-lg border border-dashed border-sky-300/30 bg-sky-500/5">
-                    <span className="text-4xl font-bold tracking-wider text-sky-300">
+                  <div className="flex h-full w-full flex-col items-center justify-center rounded-lg border border-dashed border-accent/30 bg-accent/5">
+                    <span className="text-4xl font-bold tracking-wider text-accent">
                       IBM
                     </span>
-                    <span className="mt-3 text-xs text-gray-400">
+                    <span className="mt-3 text-xs text-muted">
                       Digital Credential
                     </span>
                   </div>
                 )}
 
-                <span className="absolute left-5 top-5 max-w-[80%] truncate rounded-full border border-sky-300/30 bg-[#080b14]/90 px-3 py-1.5 text-xs font-medium text-sky-300 backdrop-blur-md">
+                <span className="absolute left-5 top-5 max-w-[80%] truncate rounded-full border border-accent/30 bg-background/90 px-3 py-1.5 text-xs font-medium text-accent backdrop-blur-md">
                   {certificate.category}
                 </span>
 
-                <span className="absolute bottom-5 right-5 flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-[#080b14]/80 text-xs font-semibold text-sky-300">
+                <span className="absolute bottom-5 right-5 flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background/90 text-xs font-semibold text-accent">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </div>
 
               {/* Certificate Information */}
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
+                <p className="text-xs font-semibold uppercase tracking-wider text-accent">
                   {certificate.issuer}
                 </p>
 
-                <h3 className="mt-3 min-h-[76px] text-lg font-semibold leading-7 text-white transition-colors duration-300 group-hover:text-sky-300">
+                <h3 className="mt-3 min-h-[76px] text-lg font-semibold leading-7 text-foreground transition-colors duration-300 group-hover:text-accent">
                   {certificate.title}
                 </h3>
 
-                <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-5">
-                  <span className="text-xs text-gray-500">
+                <div className="mt-auto flex items-center justify-between border-t border-border pt-5">
+                  <span className="text-xs text-muted">
                     Credential {String(index + 1).padStart(2, "0")}
                   </span>
 
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-500">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                     Completed
                   </span>
                 </div>
@@ -196,7 +198,7 @@ export default function Certifications() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${certificate.title} certificate`}
-                      className="flex-1 rounded-lg border border-white/10 px-3 py-3 text-center text-xs font-semibold text-gray-300 transition-all duration-300 hover:border-sky-300 hover:bg-sky-400/5 hover:text-white"
+                      className="flex-1 rounded-lg border border-border px-3 py-3 text-center text-xs font-semibold text-foreground transition-all duration-300 hover:border-accent hover:bg-accent/5"
                     >
                       View Certificate
                     </a>
@@ -207,7 +209,7 @@ export default function Certifications() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Verify ${certificate.title} credential`}
-                    className="flex-1 rounded-lg bg-sky-600 px-3 py-3 text-center text-xs font-semibold text-white transition-all duration-300 hover:bg-sky-500"
+                    className="flex-1 rounded-lg bg-accent px-3 py-3 text-center text-xs font-semibold text-background transition-all duration-300 hover:opacity-90"
                   >
                     Verify Credential ↗
                   </a>

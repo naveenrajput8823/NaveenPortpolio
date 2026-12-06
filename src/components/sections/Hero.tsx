@@ -63,20 +63,19 @@ export default function Hero() {
               className="fade-up mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8"
               style={d(260)}
             >
-              I&apos;m Naveen Tanwar, a Java Full Stack Developer
-              passionate about building modern, reliable, and scalable
-              web applications. I work with Java, Spring Boot,
-              React, and Next.js, with a growing focus on
-              AI-powered application development.
+              I&apos;m Naveen Tanwar, an independent Java Full Stack Developer
+              building modern, reliable, and scalable web applications. I work
+              with Java, Spring Boot, React, and Next.js, with a growing focus
+              on AI-powered application development.
             </p>
 
             <p
               className="fade-up mt-3 max-w-xl text-sm leading-7 text-muted sm:text-base"
               style={d(320)}
             >
-              From backend APIs and database design to responsive
-              user interfaces, I turn ideas into practical digital
-              solutions.
+              From backend APIs and database design to responsive user
+              interfaces, I work directly with clients to turn ideas into
+              practical digital solutions.
             </p>
 
             {/* Action Buttons */}
@@ -114,10 +113,7 @@ export default function Hero() {
             </div>
 
             {/* Core Technologies */}
-            <div
-              className="fade-up mt-8"
-              style={d(480)}
-            >
+            <div className="fade-up mt-8" style={d(480)}>
               <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted">
                 Technologies I Work With
               </p>
@@ -133,6 +129,33 @@ export default function Hero() {
                 ))}
               </div>
             </div>
+
+            {/* Development Services - Internal Links */}
+            <nav
+              aria-label="Development services"
+              className="fade-up mt-6 flex flex-wrap items-center gap-x-5 gap-y-3"
+              style={d(520)}
+            >
+              <Link
+                href="/java-spring-boot-developer"
+                className="text-sm font-medium text-muted transition-colors hover:text-accent"
+              >
+                Java Spring Boot Development
+                <span aria-hidden="true" className="ml-1 text-accent">
+                  ↗
+                </span>
+              </Link>
+
+              <Link
+                href="/website-development"
+                className="text-sm font-medium text-muted transition-colors hover:text-accent"
+              >
+                Website Development
+                <span aria-hidden="true" className="ml-1 text-accent">
+                  ↗
+                </span>
+              </Link>
+            </nav>
 
             {/* Professional Stats */}
             <dl

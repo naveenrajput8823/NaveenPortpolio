@@ -1,4 +1,14 @@
+
 import type { MetadataRoute } from "next";
+
+const SITE_URL = "https://naveen34.vercel.app";
+
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: "https://naveentanwar.vercel.app/sitemap.xml" };
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+    },
+    sitemap: `${SITE_URL}/sitemap.xml`,
+  };
 }

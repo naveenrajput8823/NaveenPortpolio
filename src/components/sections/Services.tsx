@@ -1,4 +1,6 @@
 
+import Link from "next/link";
+
 const services = [
   {
     number: "01",
@@ -13,6 +15,8 @@ const services = [
       "Spring Boot",
       "PostgreSQL",
     ],
+    href: "/website-development",
+    linkLabel: "Explore Website Development",
   },
   {
     number: "02",
@@ -28,6 +32,8 @@ const services = [
       "Apache Kafka",
       "REST APIs",
     ],
+    href: "/java-spring-boot-developer",
+    linkLabel: "Explore Java & Spring Boot Development",
   },
   {
     number: "03",
@@ -42,6 +48,8 @@ const services = [
       "Next.js",
       "Tailwind CSS",
     ],
+    href: "/website-development",
+    linkLabel: "Explore Frontend & Website Services",
   },
   {
     number: "04",
@@ -55,6 +63,8 @@ const services = [
       "Java",
       "REST APIs",
     ],
+    href: "/projects",
+    linkLabel: "Explore AI Development Projects",
   },
   {
     number: "05",
@@ -69,6 +79,8 @@ const services = [
       "PostgreSQL",
       "Spring AI",
     ],
+    href: "/projects",
+    linkLabel: "Explore Development Projects",
   },
 ];
 
@@ -114,6 +126,14 @@ export default function Services() {
                 <p className="mt-4 max-w-md text-sm leading-7 text-muted">
                   {service.description}
                 </p>
+
+                <Link
+                  href={service.href}
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-all duration-300 hover:gap-3"
+                >
+                  {service.linkLabel}
+                  <span aria-hidden="true">↗</span>
+                </Link>
               </div>
 
               <div className="flex flex-wrap content-start gap-2 md:justify-end">
@@ -138,16 +158,16 @@ export default function Services() {
             </p>
 
             <p className="mt-2 text-sm text-muted">
-              Let&apos;s discuss how we can bring your ideas to life.
+              Let&apos;s discuss how I can bring your ideas to life.
             </p>
           </div>
 
-          <a
+          <Link
             href="/contact"
             className="rounded-full bg-foreground px-7 py-3.5 text-sm font-semibold text-background transition-all duration-300 hover:bg-accent hover:text-white"
           >
             Let&apos;s Discuss Your Project ↗
-          </a>
+          </Link>
         </div>
       </div>
     </section>

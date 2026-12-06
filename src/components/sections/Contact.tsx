@@ -7,7 +7,6 @@ import emailjs from "@emailjs/browser";
 const EMAIL = "tanwarnaveen522@gmail.com";
 const WHATSAPP = "https://wa.me/919518657342";
 
-
 const SERVICES = [
   "Full Stack Web App",
   "Java Backend / REST API",
@@ -18,7 +17,6 @@ const SERVICES = [
   "Other",
 ];
 
-
 const BUDGETS = [
   "Not decided",
   "Under ₹10,000",
@@ -27,7 +25,7 @@ const BUDGETS = [
 ];
 
 const field =
-  "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-sm text-white placeholder:text-gray-500 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-400/10";
+  "w-full rounded-xl border border-border bg-surface px-4 py-3.5 text-sm text-foreground placeholder:text-muted outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/10";
 
 type FormStatus = "idle" | "sending" | "done" | "error";
 
@@ -41,15 +39,17 @@ export default function Contact() {
     const phone = data.phone?.trim() ?? "";
     const message = data.message?.trim() ?? "";
 
-    // Name: letters, spaces, apostrophes, dots and hyphens only.
     const namePattern =
       /^[\p{L}\p{M}][\p{L}\p{M}\s.'-]{1,59}$/u;
 
-    if (name.length < 2 || name.length > 60 || !namePattern.test(name)) {
+    if (
+      name.length < 2 ||
+      name.length > 60 ||
+      !namePattern.test(name)
+    ) {
       return "Please enter a valid name using 2–60 characters. Numbers and special symbols are not allowed.";
     }
 
-    // Basic email format validation.
     const emailPattern =
       /^(?!.*\.\.)[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
 
@@ -57,13 +57,15 @@ export default function Contact() {
       email.length > 150 ||
       !emailPattern.test(email) ||
       email.split("@")[1]?.split(".").some(
-        (part) => !part || part.startsWith("-") || part.endsWith("-")
+        (part) =>
+          !part ||
+          part.startsWith("-") ||
+          part.endsWith("-")
       )
     ) {
       return "Please enter a valid email address.";
     }
 
-    // Phone is optional, but must be valid if provided.
     if (phone) {
       const phonePattern = /^\+?[0-9\s()-]+$/;
       const digits = phone.replace(/\D/g, "");
@@ -96,7 +98,6 @@ export default function Contact() {
     return null;
   }
 
-
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
@@ -109,7 +110,6 @@ export default function Contact() {
       formData.entries()
     ) as Record<string, string>;
 
-    // Honeypot protection
     if (data.website?.trim()) {
       form.reset();
       setStatus("done");
@@ -117,7 +117,6 @@ export default function Contact() {
       return;
     }
 
-    // Validation
     const validationError = validateForm(data);
 
     if (validationError) {
@@ -126,7 +125,6 @@ export default function Contact() {
       return;
     }
 
-    // Normalize input
     const name = data.name.trim().replace(/\s+/g, " ");
     const email = data.email.trim().toLowerCase();
     const phone = data.phone.trim();
@@ -134,7 +132,6 @@ export default function Contact() {
     const service = data.service;
     const budget = data.budget;
 
-    // EmailJS configuration
     const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
     const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
     const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
@@ -177,27 +174,25 @@ export default function Contact() {
     }
   }
 
-
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-white/10 bg-[#0a0f1c] px-6 py-24 text-white sm:px-10 lg:px-16"
+      className="relative overflow-hidden border-t border-border bg-surface px-6 py-24 text-foreground sm:px-10 lg:px-16"
     >
-      <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-sky-600/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-accent/10 blur-[120px]" />
 
       <div className="relative mx-auto max-w-6xl">
-        {/* Heading */}
         <div className="mb-14 max-w-2xl">
-          <span className="text-sm font-semibold uppercase tracking-[0.25em] text-sky-300">
+          <span className="text-sm font-semibold uppercase tracking-[0.25em] text-accent">
             Get in Touch
           </span>
 
           <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
             Let&apos;s Build Your Project{" "}
-            <span className="text-sky-300">Together.</span>
+            <span className="text-accent">Together.</span>
           </h2>
 
-          <p className="mt-5 leading-8 text-gray-400">
+          <p className="mt-5 leading-8 text-muted">
             Share your project requirements, goals, and expectations.
             I typically respond within 24 hours, and the initial
             consultation is completely free.
@@ -205,7 +200,6 @@ export default function Contact() {
         </div>
 
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          {/* Contact Information */}
           <div className="space-y-4">
             {[
               {
@@ -227,50 +221,49 @@ export default function Contact() {
               <a
                 key={contact.label}
                 href={contact.href}
-                target={
-                  contact.label === "Email" ? undefined : "_blank"
-                }
+                target={contact.label === "Email" ? undefined : "_blank"}
                 rel={
                   contact.label === "Email"
                     ? undefined
                     : "noopener noreferrer"
                 }
-                className="block rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-sky-400/50"
+                className="block rounded-2xl border border-border bg-background p-6 transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg"
               >
-                <p className="text-xs uppercase tracking-wider text-gray-500">
+                <p className="text-xs uppercase tracking-wider text-muted">
                   {contact.label}
                 </p>
 
-                <p className="mt-2 break-all text-white">
+                <p className="mt-2 break-all text-foreground">
                   {contact.value}
                 </p>
               </a>
             ))}
 
-            <p className="flex items-center gap-2 pt-2 text-sm text-gray-400">
+            <p className="flex items-center gap-2 pt-2 text-sm text-muted">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               Available for Freelance and Remote Opportunities
             </p>
           </div>
 
-          {/* Secure Contact Form */}
           <form
             onSubmit={submit}
-            className="relative grid gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8"
+            className="relative grid gap-4 rounded-2xl border border-border bg-background p-6 shadow-sm sm:p-8"
           >
-
             <div className="mb-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
                 Start a Conversation
               </span>
-              <h3 className="mt-2 text-2xl font-semibold text-white">
+
+              <h3 className="mt-2 text-2xl font-semibold text-foreground">
                 Tell Me About Your Project
               </h3>
-              <p className="mt-2 text-sm leading-6 text-gray-400">
-                Fill out the details below. I&apos;ll review your requirements and get
-                back to you with the next steps.
+
+              <p className="mt-2 text-sm leading-6 text-muted">
+                Fill out the details below. I&apos;ll review your requirements
+                and get back to you with the next steps.
               </p>
             </div>
+
             <div className="grid gap-4 sm:grid-cols-2">
               <input
                 name="name"
@@ -314,7 +307,7 @@ export default function Contact() {
                 defaultValue="Not decided"
               >
                 {BUDGETS.map((budget) => (
-                  <option key={budget} value={budget} className="text-black">
+                  <option key={budget} value={budget}>
                     {budget}
                   </option>
                 ))}
@@ -328,7 +321,7 @@ export default function Contact() {
               defaultValue="Full Stack Web App"
             >
               {SERVICES.map((service) => (
-                <option key={service} value={service} className="text-black">
+                <option key={service} value={service}>
                   {service}
                 </option>
               ))}
@@ -345,7 +338,6 @@ export default function Contact() {
               className={field}
             />
 
-            {/* Honeypot: hidden from genuine visitors */}
             <div
               aria-hidden="true"
               className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
@@ -366,11 +358,11 @@ export default function Contact() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-sky-900/20 transition-all duration-300 hover:-translate-y-0.5 hover:from-sky-500 hover:to-blue-500 hover:shadow-sky-500/20 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-4 text-sm font-semibold text-background shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
             >
               {status === "sending" ? (
                 <>
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-current/30 border-t-current" />
                   Sending Your Inquiry...
                 </>
               ) : (
@@ -383,23 +375,23 @@ export default function Contact() {
               )}
             </button>
 
-            {/* Submission feedback */}
             {statusMessage && (
               <p
                 role="status"
                 aria-live="polite"
-                className={`text-sm leading-6 ${status === "done"
-                  ? "text-emerald-400"
-                  : status === "error"
-                    ? "text-amber-300"
-                    : "text-rose-400"
-                  }`}
+                className={`text-sm leading-6 ${
+                  status === "done"
+                    ? "text-emerald-500"
+                    : status === "error"
+                      ? "text-amber-500"
+                      : "text-rose-500"
+                }`}
               >
                 {statusMessage}
               </p>
             )}
 
-            <p className="text-xs leading-5 text-gray-500">
+            <p className="text-xs leading-5 text-muted">
               Your contact information will only be used to respond
               to your project inquiry.
             </p>

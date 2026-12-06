@@ -13,21 +13,73 @@ type Project = {
   tags: string[];
   links: ProjectLink[];
   status?: string;
+  linkNote?: string;
   featured?: boolean;
 };
 
 const featuredProjects: Project[] = [
   {
+    name: "Enterprise E-Learning Microservices Platform",
+    category: "Enterprise · Microservices Architecture",
+    description:
+      "An enterprise-level e-learning platform being developed with a distributed microservices architecture. The ecosystem includes Eureka Service Discovery, API Gateway, Authentication, Course Management, Order Management, AI and Notification applications. The project focuses on scalable backend architecture, independent services and distributed system design. Event-driven communication with Apache Kafka is planned.",
+    tags: [
+      "Java",
+      "Spring Boot",
+      "Spring Cloud",
+      "Microservices",
+      "Eureka",
+      "API Gateway",
+      "Apache Kafka (Planned)",
+      "PostgreSQL",
+      "Docker",
+      "Prometheus",
+      "Grafana",
+    ],
+    featured: true,
+    status: "In Progress",
+    links: [],
+    linkNote: "Architecture & Development In Progress",
+  },
+  {
+    name: "LearnHub – Learning Management System",
+    category: "Full Stack · Learning Management System",
+    description:
+      "A full-stack Learning Management System featuring course discovery, course details, personalized student dashboards, My Learning, community discussions, authentication interfaces, profile management and interactive learning experiences. Built with Next.js on the frontend and Java Spring Boot with PostgreSQL for backend development. Backend implementation and integration are currently in progress.",
+    tags: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "REST API",
+      "Recharts",
+    ],
+    featured: true,
+    status: "In Development",
+    links: [
+      {
+        label: "Frontend Repository",
+        url: "https://github.com/naveenrajput8823/learnhub-platform",
+      },
+    ],
+    linkNote: "Backend Repository Link Will Be Added",
+  },
+  {
     name: "AI-Powered E-Commerce Platform",
     category: "Full Stack · Artificial Intelligence",
     description:
-      "An AI-powered full-stack shopping platform combining modern e-commerce functionality with intelligent customer experiences. Features include an AI shopping assistant, persistent conversations, review sentiment analysis, AI-generated review summaries and image generation.",
+      "An AI-powered e-commerce application combining a modern shopping experience with intelligent customer interactions. Features include an AI shopping assistant, persistent conversations, product review sentiment analysis, AI-generated review summaries and customer insights. Image generation is optionally supported through an OpenAI configuration.",
     tags: [
       "React 19",
       "Redux Toolkit",
       "Java",
       "Spring Boot",
       "Spring AI",
+      "Ollama",
+      "OpenAI",
       "PostgreSQL",
     ],
     featured: true,
@@ -46,6 +98,9 @@ const featuredProjects: Project[] = [
       },
     ],
   },
+];
+
+const moreProjects: Project[] = [
   {
     name: "Portfolio Backend API",
     category: "Backend · REST API",
@@ -59,7 +114,6 @@ const featuredProjects: Project[] = [
       "REST API",
       "Validation",
     ],
-    featured: true,
     links: [
       {
         label: "Source Code",
@@ -71,7 +125,7 @@ const featuredProjects: Project[] = [
     name: "Product Management REST API",
     category: "Backend · Enterprise Development",
     description:
-      "A Spring Boot-based product management API demonstrating layered backend architecture, product endpoints, database integration, DTO mapping, structured API responses and request validation.",
+      "A Spring Boot-based product management API demonstrating layered backend architecture, product endpoints, database integration, DTO mapping, structured API responses and request validation. Additional implementation and improvements are in progress.",
     tags: [
       "Java 25",
       "Spring Boot",
@@ -80,7 +134,7 @@ const featuredProjects: Project[] = [
       "MapStruct",
       "REST API",
     ],
-    featured: true,
+    status: "In Development",
     links: [
       {
         label: "Source Code",
@@ -88,42 +142,20 @@ const featuredProjects: Project[] = [
       },
     ],
   },
-];
-
-const moreProjects: Project[] = [
-  {
-    name: "LearnHub - Learning Management Platform",
-    category: "Frontend · LMS",
-    description:
-      "A modern Learning Management System interface featuring a course library, course details, personalized learning dashboard, community discussions, authentication pages, user profiles and interactive learning experiences. Backend integration is planned.",
-    tags: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Recharts",
-      "React Hook Form",
-      "Zod",
-    ],
-    links: [
-      {
-        label: "Source Code",
-        url: "https://github.com/naveenrajput8823/learnhub-platform",
-      },
-    ],
-  },
   {
     name: "Spring Security RBAC System",
     category: "Backend · Security",
     description:
-      "A role-based access control project exploring database-backed authentication, password encryption, role-based authorization and protected application resources using Spring Security.",
+      "A role-based access control project demonstrating database-backed authentication, BCrypt password encoding, role-based authorization and protected application resources using Spring Security. Includes custom UserDetailsService and method-level security.",
     tags: [
       "Java",
       "Spring Boot",
       "Spring Security",
       "MySQL",
       "Hibernate",
+      "JPA",
       "RBAC",
+      "BCrypt",
     ],
     links: [
       {
@@ -136,7 +168,7 @@ const moreProjects: Project[] = [
     name: "GoTravel Booking Platform",
     category: "Web Development · Travel",
     description:
-      "A responsive travel booking frontend with flight, hotel, bus and holiday package search. Includes filtering, sorting, demo booking flows, booking management and a simulated wallet experience.",
+      "A responsive travel booking frontend with flight, hotel, bus and holiday package search. Includes filtering, sorting, demo booking flows, booking management and a simulated wallet experience using browser-side storage.",
     tags: [
       "HTML5",
       "CSS3",
@@ -151,31 +183,6 @@ const moreProjects: Project[] = [
         url: "https://github.com/naveenrajput8823/gotravel-booking-platform",
       },
     ],
-  },
-];
-
-const upcomingProjects: Project[] = [
-  {
-    name: "Enterprise E-Learning Microservices Platform",
-    category: "Advanced Backend · Microservices",
-    status: "Coming Soon",
-    description:
-      "An independently planned enterprise-level e-learning backend designed around seven applications: API Gateway, Eureka Service Discovery, Authentication, Course Management, Order Management, AI and Notification services. The architecture is planned to explore distributed systems, event-driven communication and scalable backend engineering using Apache Kafka.",
-    tags: [
-      "Java",
-      "Spring Boot",
-      "Spring Cloud",
-      "Microservices",
-      "Apache Kafka",
-      "API Gateway",
-      "Eureka",
-      "PostgreSQL",
-      "MongoDB",
-      "Docker",
-      "Prometheus",
-      "Grafana",
-    ],
-    links: [],
   },
 ];
 
@@ -228,7 +235,7 @@ function ProjectCard({
         )}
 
         {project.status && (
-          <span className="absolute left-6 top-5 rounded-full border border-accent/30 bg-background/85 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-accent backdrop-blur-md">
+          <span className="absolute right-6 top-5 rounded-full border border-accent/30 bg-background/85 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-accent backdrop-blur-md">
             {project.status}
           </span>
         )}
@@ -236,11 +243,9 @@ function ProjectCard({
 
       {/* Project Details */}
       <div className="flex flex-1 flex-col gap-4 p-6">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="text-xl font-semibold leading-snug tracking-tight transition-colors group-hover:text-accent">
-            {project.name}
-          </h3>
-        </div>
+        <h3 className="text-xl font-semibold leading-snug tracking-tight transition-colors group-hover:text-accent">
+          {project.name}
+        </h3>
 
         <p className="text-sm leading-7 text-muted">
           {project.description}
@@ -259,9 +264,9 @@ function ProjectCard({
         </div>
 
         {/* Repository Links */}
-        {project.links.length > 0 ? (
-          <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-5">
-            {project.links.map((link) => (
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-5">
+          {project.links.length > 0 ? (
+            project.links.map((link) => (
               <a
                 key={link.label}
                 href={link.url}
@@ -272,14 +277,20 @@ function ProjectCard({
                 {link.label}
                 <span aria-hidden="true">↗</span>
               </a>
-            ))}
-          </div>
-        ) : (
-          <div className="mt-auto flex items-center gap-2 border-t border-border pt-5 text-xs font-semibold text-accent">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
-            Architecture & Development Planned
-          </div>
-        )}
+            ))
+          ) : (
+            <div className="flex items-center gap-2 text-xs font-semibold text-accent">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
+              {project.linkNote || "Architecture & Development Planned"}
+            </div>
+          )}
+
+          {project.links.length > 0 && project.linkNote && (
+            <span className="w-full text-xs text-muted">
+              {project.linkNote}
+            </span>
+          )}
+        </div>
       </div>
     </TiltCard>
   );
@@ -351,8 +362,9 @@ export default function Projects() {
             </h2>
 
             <p className="mt-6 max-w-xl text-sm leading-7 text-muted sm:text-base">
-              Explore my development work across full-stack applications,
-              AI-powered solutions, backend engineering and modern web
+              Explore my development work across enterprise
+              microservices, full-stack applications, AI-powered
+              solutions, backend engineering and modern web
               technologies.
             </p>
           </div>
@@ -387,15 +399,6 @@ export default function Projects() {
           startIndex={4}
         />
 
-        {/* Upcoming Projects */}
-        <ProjectSection
-          eyebrow="03 / Future Engineering"
-          title="Upcoming Projects"
-          projects={upcomingProjects}
-          startIndex={7}
-          featured
-        />
-
         {/* GitHub CTA */}
         <div className="mt-20 overflow-hidden rounded-2xl border border-border bg-background p-8 text-center sm:p-12">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
@@ -407,8 +410,8 @@ export default function Projects() {
           </h3>
 
           <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-muted">
-            Discover more experiments, source code and development projects
-            on my GitHub profile.
+            Discover more experiments, source code and development
+            projects on my GitHub profile.
           </p>
 
           <a
