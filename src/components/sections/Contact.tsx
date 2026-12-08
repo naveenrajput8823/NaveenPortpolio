@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
 
 const EMAIL = "tanwarnaveen522@gmail.com";
@@ -19,9 +19,11 @@ const SERVICES = [
 
 const BUDGETS = [
   "Not decided",
-  "Under ₹10,000",
-  "₹10,000 – ₹50,000",
-  "₹50,000+",
+  "Under ₹15,000",
+  "₹15,000 – ₹50,000",
+  "₹50,000 – ₹1,00,000",
+  "₹1,00,000 – ₹5,00,000",
+  "Above ₹5,00,000",
 ];
 
 const field =
@@ -29,15 +31,60 @@ const field =
 
 type FormStatus = "idle" | "sending" | "done" | "error";
 
+type ProjectInquiryPrefill = {
+  service: string;
+  budget: string;
+  message: string;
+};
+
 export default function Contact() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [statusMessage, setStatusMessage] = useState("");
+
+  const [service, setService] = useState("Full Stack Web App");
+  const [budget, setBudget] = useState("Not decided");
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    function handleProjectInquiry(event: Event) {
+      const customEvent =
+        event as CustomEvent<ProjectInquiryPrefill>;
+
+      const inquiry = customEvent.detail;
+
+      if (!inquiry) return;
+
+      if (SERVICES.includes(inquiry.service)) {
+        setService(inquiry.service);
+      }
+
+      if (BUDGETS.includes(inquiry.budget)) {
+        setBudget(inquiry.budget);
+      }
+
+      setMessage(inquiry.message);
+      setStatus("idle");
+      setStatusMessage("");
+    }
+
+    window.addEventListener(
+      "portfolio-project-inquiry",
+      handleProjectInquiry
+    );
+
+    return () => {
+      window.removeEventListener(
+        "portfolio-project-inquiry",
+        handleProjectInquiry
+      );
+    };
+  }, []);
 
   function validateForm(data: Record<string, string>) {
     const name = data.name?.trim() ?? "";
     const email = data.email?.trim() ?? "";
     const phone = data.phone?.trim() ?? "";
-    const message = data.message?.trim() ?? "";
+    const messageValue = data.message?.trim() ?? "";
 
     const namePattern =
       /^[\p{L}\p{M}][\p{L}\p{M}\s.'-]{1,59}$/u;
@@ -79,11 +126,11 @@ export default function Contact() {
       }
     }
 
-    if (message.length < 20) {
-      return "Please provide more details about your project (at least 20 characters).";
+    if (messageValue.length < 5) {
+      return "Please provide more details about your project (at least 5 characters).";
     }
 
-    if (message.length > 2000) {
+    if (messageValue.length > 2000) {
       return "Your message must not exceed 2,000 characters.";
     }
 
@@ -112,6 +159,9 @@ export default function Contact() {
 
     if (data.website?.trim()) {
       form.reset();
+      setService("Full Stack Web App");
+      setBudget("Not decided");
+      setMessage("");
       setStatus("done");
       setStatusMessage("Thank you. Your inquiry has been received.");
       return;
@@ -128,9 +178,9 @@ export default function Contact() {
     const name = data.name.trim().replace(/\s+/g, " ");
     const email = data.email.trim().toLowerCase();
     const phone = data.phone.trim();
-    const message = data.message.trim();
-    const service = data.service;
-    const budget = data.budget;
+    const messageValue = data.message.trim();
+    const selectedService = data.service;
+    const selectedBudget = data.budget;
 
     const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
     const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
@@ -151,9 +201,9 @@ export default function Contact() {
           name,
           email,
           phone: phone || "Not provided",
-          service,
-          budget,
-          message,
+          service: selectedService,
+          budget: selectedBudget,
+          message: messageValue,
         },
         publicKey
       );
@@ -164,6 +214,9 @@ export default function Contact() {
       );
 
       form.reset();
+      setService("Full Stack Web App");
+      setBudget("Not decided");
+      setMessage("");
     } catch (error) {
       console.error("Contact form submission failed:", error);
 
@@ -304,11 +357,12 @@ export default function Contact() {
                 name="budget"
                 aria-label="Project Budget"
                 className={field}
-                defaultValue="Not decided"
+                value={budget}
+                onChange={(event) => setBudget(event.target.value)}
               >
-                {BUDGETS.map((budget) => (
-                  <option key={budget} value={budget}>
-                    {budget}
+                {BUDGETS.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
                   </option>
                 ))}
               </select>
@@ -318,11 +372,12 @@ export default function Contact() {
               name="service"
               aria-label="Service Required"
               className={field}
-              defaultValue="Full Stack Web App"
+              value={service}
+              onChange={(event) => setService(event.target.value)}
             >
-              {SERVICES.map((service) => (
-                <option key={service} value={service}>
-                  {service}
+              {SERVICES.map((item) => (
+                <option key={item} value={item}>
+                  {item}
                 </option>
               ))}
             </select>
@@ -330,12 +385,14 @@ export default function Contact() {
             <textarea
               name="message"
               required
-              minLength={20}
+              minLength={5}
               maxLength={2000}
               rows={5}
               aria-label="Project Details"
               placeholder="Describe your project, key requirements, expected features, and timeline..."
               className={field}
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
             />
 
             <div

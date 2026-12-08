@@ -225,3 +225,34 @@ body::before {
     animation: none !important;
   }
 }
+
+
+@keyframes floating-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateY(15px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.floating-pop {
+  animation: floating-pop 0.55s ease-out both;
+}
+
+.floating-pop-delay {
+  animation: floating-pop 0.55s ease-out 0.2s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-pop,
+  .floating-pop-delay {
+    animation: none;
+  }
+}

@@ -10,6 +10,7 @@ import Script from "next/script";
 
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import PortfolioAssistant from "@/components/ui/PortfolioAssistant";
 
 const SITE_URL = "https://naveen34.vercel.app";
 const SITE_NAME = "Naveen Tanwar";
@@ -226,6 +227,8 @@ export default function RootLayout({
         {children}
 
         <Footer />
+
+       <PortfolioAssistant />
 
         <WhatsAppFloat />
       </body>
